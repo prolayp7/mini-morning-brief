@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState, type SubmitEvent } from "react";
-import { Search } from "lucide-react";
+import { LoaderCircle, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import type { ApiInstrument } from "@/lib/api-client";
@@ -12,7 +12,7 @@ type InstrumentListControlsProps = {
   searchLabel: string;
   instruments: readonly ApiInstrument[];
   watchlistInstrumentIds: readonly number[];
-  onAdd: (instrument: ApiInstrument) => void;
+  onAdd: (instrument: ApiInstrument) => Promise<void>;
   disabled: boolean;
 };
 
@@ -26,6 +26,7 @@ export function InstrumentListControls({
   disabled,
 }: InstrumentListControlsProps) {
   const instrumentSelectId = useId();
+  const [isAdding, setIsAdding] = useState(false);
   const available = instruments.filter(
     ({ id, isActive }) => isActive && !watchlistInstrumentIds.includes(id),
   );
@@ -38,12 +39,19 @@ export function InstrumentListControls({
     ? selectedId
     : (available[0]?.id.toString() ?? "");
 
-  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+  async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     const selected = available.find(
       ({ id }) => id.toString() === effectiveSelectedId,
     );
-    if (selected) onAdd(selected);
+    if (!selected) return;
+
+    setIsAdding(true);
+    try {
+      await onAdd(selected);
+    } finally {
+      setIsAdding(false);
+    }
   }
 
   return (
@@ -59,7 +67,11 @@ export function InstrumentListControls({
           onChange={(event) => onSearchChange(event.target.value)}
         />
       </label>
-      <form className="add-stock-form" onSubmit={handleSubmit}>
+      <form
+        aria-busy={isAdding}
+        className="add-stock-form"
+        onSubmit={handleSubmit}
+      >
         {available.length > 0 ? (
           <>
             <label htmlFor={instrumentSelectId}>
@@ -80,9 +92,18 @@ export function InstrumentListControls({
               <Button
                 className="add-confirm-button"
                 type="submit"
-                disabled={!effectiveSelectedId || disabled}
+                disabled={!effectiveSelectedId || disabled || isAdding}
               >
-                Add to watchlist
+                {isAdding && (
+                  <LoaderCircle
+                    aria-hidden="true"
+                    className="add-progress-indicator"
+                    size={15}
+                  />
+                )}
+                <span aria-live="polite" aria-atomic="true">
+                  {isAdding ? "Adding…" : "Add to watchlist"}
+                </span>
               </Button>
             </div>
           </>

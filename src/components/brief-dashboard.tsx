@@ -338,9 +338,9 @@ export function BriefDashboard() {
     }
   }
 
-  function addToWatchlist(instrument: ApiInstrument) {
+  async function addToWatchlist(instrument: ApiInstrument) {
     if (!watchlistInstrumentIds.includes(instrument.id)) {
-      void saveMembership([...watchlistInstrumentIds, instrument.id]);
+      await saveMembership([...watchlistInstrumentIds, instrument.id]);
     }
   }
 
