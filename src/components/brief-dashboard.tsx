@@ -36,6 +36,96 @@ function formatCurrency(value: number | null): string {
   return value === null ? "—" : currencyFormatter.format(value);
 }
 
+function SkeletonBar({ className = "" }: { className?: string }) {
+  return <span className={`skeleton-bar ${className}`} />;
+}
+
+function BriefCardsSkeleton() {
+  return (
+    <div className="brief-groups">
+      {["skeleton-group-primary", "skeleton-group-secondary"].map((group) => (
+        <section className="brief-group" key={group} aria-hidden="true">
+          <div className="group-heading">
+            <SkeletonBar className="skeleton-group-title" />
+            <SkeletonBar className="skeleton-group-count" />
+          </div>
+          <div className="stock-card-list">
+            {[0, 1].map((card) => (
+              <article className="stock-card skeleton-stock-card" key={card}>
+                <div className="stock-card-header">
+                  <div className="skeleton-instrument">
+                    <SkeletonBar className="skeleton-symbol" />
+                    <SkeletonBar className="skeleton-company" />
+                  </div>
+                  <SkeletonBar className="skeleton-flags" />
+                </div>
+                <SkeletonBar className="skeleton-sentence" />
+                <div className="skeleton-metrics">
+                  {[0, 1, 2, 3, 4].map((metric) => (
+                    <div className="skeleton-metric" key={metric}>
+                      <SkeletonBar className="skeleton-metric-label" />
+                      <SkeletonBar className="skeleton-metric-value" />
+                    </div>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  );
+}
+
+function WatchlistCardsSkeleton() {
+  return (
+    <div className="watchlist-rows skeleton-watchlist-rows" aria-hidden="true">
+      {[0, 1, 2, 3].map((card) => (
+        <div className="watchlist-row" key={card}>
+          <div className="watchlist-details">
+            <SkeletonBar className="skeleton-symbol" />
+            <SkeletonBar className="skeleton-company" />
+          </div>
+          <SkeletonBar className="skeleton-remove-button" />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function DashboardSkeleton({ view }: { view: "brief" | "watchlist" }) {
+  const isWatchlist = view === "watchlist";
+
+  return (
+    <div
+      className="dashboard-skeleton"
+      role="status"
+      aria-busy="true"
+      aria-label={`Loading ${isWatchlist ? "watchlist" : "daily brief"}`}
+    >
+      <div className="summary-strip skeleton-summary" aria-hidden="true">
+        {(isWatchlist ? [0, 1] : [0, 1, 2, 3]).map((item) => (
+          <SkeletonBar className="skeleton-summary-item" key={item} />
+        ))}
+      </div>
+      <div className="toolbar skeleton-controls" aria-hidden="true">
+        <div className="skeleton-search">
+          <SkeletonBar className="skeleton-search-line" />
+        </div>
+        <div className="skeleton-add-controls">
+          <SkeletonBar className="skeleton-add-label" />
+          <SkeletonBar className="skeleton-select" />
+          <SkeletonBar className="skeleton-add-button" />
+        </div>
+      </div>
+      {isWatchlist ? <WatchlistCardsSkeleton /> : <BriefCardsSkeleton />}
+      <span className="sr-only">
+        Loading {isWatchlist ? "watchlist" : "daily brief"} data.
+      </span>
+    </div>
+  );
+}
+
 function FlagBadges({ card }: { card: ApiBriefCard }) {
   if (card.status === "insufficient-history") {
     return <span className="status-note">Not enough history · no flags</span>;
@@ -354,10 +444,7 @@ export function BriefDashboard() {
         )}
 
         {isInitializing ? (
-          <div className="empty-state" role="status">
-            <strong>Connecting to the API…</strong>
-            <span>Loading instruments and watchlists.</span>
-          </div>
+          <DashboardSkeleton view={view} />
         ) : selectedWatchlist === null ? (
           watchlists.length === 0 && !apiError ? (
             <div className="empty-state" role="status">
@@ -399,9 +486,13 @@ export function BriefDashboard() {
               disabled={isMutating}
             />
             {isBriefLoading ? (
-              <div className="empty-state" role="status">
-                <strong>Loading the brief…</strong>
-                <span>Fetching calculated facts for {formatDate(selectedDate)}.</span>
+              <div
+                className="brief-loading-skeleton"
+                role="status"
+                aria-busy="true"
+                aria-label={`Loading brief for ${formatDate(selectedDate)}`}
+              >
+                <BriefCardsSkeleton />
               </div>
             ) : !brief ? (
               <div className="empty-state" role="status">
