@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Scaffold reference: docket-flag-groups.png</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Krub:wght@700&display=swap">
+  <link rel="stylesheet" href="layout.css">
+  <style>html,body{margin:0}body{background:#f8f8f8}.region{box-sizing:border-box}.region.text p{white-space:pre-wrap}</style>
+</head>
+<body>
+<!-- Reference only. Every region sits at its measured box inside a comp-aspect frame. Take the boxes (layout.css), keep your own semantic structure. -->
+<main class="comp-frame" style="max-width:1440px">
+  <div class="r-topbar region chrome" data-region="topbar"><!-- White horizontal navigation strip with a thin black lower rule. --></div>
+  <div class="r-brand region text" data-region="brand"><!-- Bold Mini Morning Brief product name in the top navigation. --><p style="font-size:var(--r-brand-font);line-height:1.05;margin:0">brand</p></div>
+  <div class="r-nav-daily region text" data-region="nav-daily"><!-- Active Daily brief navigation label. --><p style="font-size:var(--r-nav-daily-font);line-height:1.05;margin:0">nav-daily</p></div>
+  <div class="r-nav-watchlist region text" data-region="nav-watchlist"><!-- Watchlist navigation label. --><p style="font-size:var(--r-nav-watchlist-font);line-height:1.05;margin:0">nav-watchlist</p></div>
+  <div class="r-date-control region control" data-region="date-control"><!-- Outlined selected-date control at the far right of the navigation.: match the control's lettering and visible shape to the crop (comp-spec.mjs --crop date-control); a control need not have button chrome --></div>
+  <div class="r-date-label region text" data-region="date-label"><!-- Selected brief date displayed inside the date control. --><p style="font-size:var(--r-date-label-font);line-height:1.05;margin:0">date-label</p></div>
+  <div class="r-title-block region chrome" data-region="title-block"><!-- Page title area with a synthetic-data label at the right. --></div>
+  <div class="r-eyebrow region text" data-region="eyebrow"><!-- Small uppercase Dated stock record page label. --><p style="font-size:var(--r-eyebrow-font);line-height:1.05;margin:0">eyebrow</p></div>
+  <div class="r-page-title region text" data-region="page-title"><!-- Morning brief primary heading. --><p style="font-size:var(--r-page-title-font);font-family:var(--r-page-title-family),sans-serif;font-weight:var(--r-page-title-weight);line-height:1.05;margin:0">page-title</p></div>
+  <div class="r-page-subtitle region text" data-region="page-subtitle"><!-- Short factual description of the brief and its flags. --><p style="font-size:var(--r-page-subtitle-font);line-height:1.05;margin:0">page-subtitle</p></div>
+  <div class="r-sample-control region control" data-region="sample-control"><!-- Thin outlined container around the synthetic sample notice.: match the control's lettering and visible shape to the crop (comp-spec.mjs --crop sample-control); a control need not have button chrome --></div>
+  <div class="r-synthetic-label region text" data-region="synthetic-label"><!-- Synthetic sample data notice inside its outlined label. --><p style="font-size:var(--r-synthetic-label-font);line-height:1.05;margin:0">synthetic-label</p></div>
+  <div class="r-summary-strip region chrome" data-region="summary-strip"><!-- Factual watchlist and flag counts between thin gray rules. --></div>
+  <div class="r-count-stocks region text" data-region="count-stocks"><!-- Watchlist stock count summary item. --><p style="font-size:var(--r-count-stocks-font);line-height:1.05;margin:0">count-stocks</p></div>
+  <div class="r-count-critical region text" data-region="count-critical"><!-- Critical flag count summary item. --><p style="font-size:var(--r-count-critical-font);line-height:1.05;margin:0">count-critical</p></div>
+  <div class="r-count-caution region text" data-region="count-caution"><!-- Caution flag count summary item. --><p style="font-size:var(--r-count-caution-font);line-height:1.05;margin:0">count-caution</p></div>
+  <div class="r-count-info region text" data-region="count-info"><!-- Info flag count summary item. --><p style="line-height:1.05;margin:0">count-info</p></div>
+  <div class="r-toolbar region chrome" data-region="toolbar"><!-- Search and Add stock actions aligned on one toolbar row. --></div>
+  <div class="r-search-control region control" data-region="search-control"><!-- Outlined instrument search input with a magnifier and placeholder.: match the control's lettering and visible shape to the crop (comp-spec.mjs --crop search-control); a control need not have button chrome --></div>
+  <div class="r-search-border-top region chrome" data-region="search-border-top"><!-- Thin top border of the search input. --></div>
+  <div class="r-search-border-bottom region chrome" data-region="search-border-bottom"><!-- Thin bottom border of the search input. --></div>
+  <div class="r-search-border-left region chrome" data-region="search-border-left"><!-- Thin left border of the search input. --></div>
+  <div class="r-search-border-right region chrome" data-region="search-border-right"><!-- Thin right border of the search input. --></div>
+  <div class="r-search-icon region text" data-region="search-icon"><!-- Small magnifier glyph inside the search control. --><p style="line-height:1.05;margin:0">search-icon</p></div>
+  <div class="r-search-label region text" data-region="search-label"><!-- Search by name or symbol placeholder within the search field. --><p style="font-size:var(--r-search-label-font);line-height:1.05;margin:0">search-label</p></div>
+  <div class="r-add-control region control" data-region="add-control"><!-- Black Add stock button aligned at the far right above the records.: match the control's lettering and visible shape to the crop (comp-spec.mjs --crop add-control); a control need not have button chrome --></div>
+  <div class="r-add-button-surface region chrome" data-region="add-button-surface"><!-- Black interactive surface of the Add stock button. --></div>
+  <div class="r-add-icon region text" data-region="add-icon"><!-- Plus glyph at the start of the Add stock control. --><p style="line-height:1.05;margin:0">add-icon</p></div>
+  <div class="r-add-label region text" data-region="add-label"><!-- Add stock action label inside the black button. --><p style="font-size:var(--r-add-label-font);line-height:1.05;margin:0">add-label</p></div>
+  <div class="r-critical-title region text" data-region="critical-title"><!-- Critical flag group heading. --><p style="font-size:var(--r-critical-title-font);line-height:1.05;margin:0">critical-title</p></div>
+  <div class="r-critical-count region text" data-region="critical-count"><!-- Count of flags in the Critical group. --><p style="font-size:var(--r-critical-count-font);line-height:1.05;margin:0">critical-count</p></div>
+  <div class="r-column-instrument region text" data-region="column-instrument"><!-- Instrument column heading. --><p style="font-size:var(--r-column-instrument-font);line-height:1.05;margin:0">column-instrument</p></div>
+  <div class="r-column-close region text" data-region="column-close"><!-- Close price column heading. --><p style="font-size:var(--r-column-close-font);line-height:1.05;margin:0">column-close</p></div>
+  <div class="r-column-change region text" data-region="column-change"><!-- Day change column heading. --><p style="font-size:var(--r-column-change-font);line-height:1.05;margin:0">column-change</p></div>
+  <div class="r-column-volume region text" data-region="column-volume"><!-- Volume ratio column heading. --><p style="font-size:var(--r-column-volume-font);line-height:1.05;margin:0">column-volume</p></div>
+  <div class="r-column-range region text" data-region="column-range"><!-- Prior 20-day close range column heading. --><p style="font-size:var(--r-column-range-font);line-height:1.05;margin:0">column-range</p></div>
+  <div class="r-column-flag region text" data-region="column-flag"><!-- Rule flag column heading. --><p style="font-size:var(--r-column-flag-font);line-height:1.05;margin:0">column-flag</p></div>
+  <div class="r-symbol-evergy region text" data-region="symbol-evergy"><!-- EVERGY stock symbol in the first Critical row. --><p style="font-size:var(--r-symbol-evergy-font);line-height:1.05;margin:0">symbol-evergy</p></div>
+  <div class="r-company-evergy region text" data-region="company-evergy"><!-- Evergreen Power Ltd company name below its symbol. --><p style="font-size:var(--r-company-evergy-font);line-height:1.05;margin:0">company-evergy</p></div>
+  <div class="r-close-evergy region text" data-region="close-evergy"><!-- EVERGY close price in rupees. --><p style="font-size:var(--r-close-evergy-font);line-height:1.05;margin:0">close-evergy</p></div>
+  <div class="r-change-evergy region text" data-region="change-evergy"><!-- EVERGY day change percentage. --><p style="font-size:var(--r-change-evergy-font);line-height:1.05;margin:0">change-evergy</p></div>
+  <div class="r-volume-evergy region text" data-region="volume-evergy"><!-- EVERGY volume ratio. --><p style="font-size:var(--r-volume-evergy-font);line-height:1.05;margin:0">volume-evergy</p></div>
+  <div class="r-range-evergy region text" data-region="range-evergy"><!-- EVERGY previous 20-day close range. --><p style="font-size:var(--r-range-evergy-font);line-height:1.05;margin:0">range-evergy</p></div>
+  <div class="r-flag-control-evergy region control" data-region="flag-control-evergy"><!-- Black rectangular Critical flag badge for EVERGY.: match the control's lettering and visible shape to the crop (comp-spec.mjs --crop flag-control-evergy); a control need not have button chrome --></div>
+  <div class="r-flag-evergy region text" data-region="flag-evergy"><!-- Large move Critical rule flag for EVERGY. --><p style="font-size:var(--r-flag-evergy-font);line-height:1.05;margin:0">flag-evergy</p></div>
+  <div class="r-symbol-betafood region text" data-region="symbol-betafood"><!-- BETAFOOD stock symbol in the second Critical row. --><p style="font-size:var(--r-symbol-betafood-font);line-height:1.05;margin:0">symbol-betafood</p></div>
+  <div class="r-company-betafood region text" data-region="company-betafood"><!-- Beta Foods Ltd company name below its symbol. --><p style="font-size:var(--r-company-betafood-font);line-height:1.05;margin:0">company-betafood</p></div>
+  <div class="r-close-betafood region text" data-region="close-betafood"><!-- BETAFOOD close price in rupees. --><p style="font-size:var(--r-close-betafood-font);line-height:1.05;margin:0">close-betafood</p></div>
+  <div class="r-change-betafood region text" data-region="change-betafood"><!-- BETAFOOD day change percentage. --><p style="font-size:var(--r-change-betafood-font);line-height:1.05;margin:0">change-betafood</p></div>
+  <div class="r-volume-betafood region text" data-region="volume-betafood"><!-- BETAFOOD volume ratio. --><p style="font-size:var(--r-volume-betafood-font);line-height:1.05;margin:0">volume-betafood</p></div>
+  <div class="r-range-betafood region text" data-region="range-betafood"><!-- BETAFOOD previous 20-day close range. --><p style="font-size:var(--r-range-betafood-font);line-height:1.05;margin:0">range-betafood</p></div>
+  <div class="r-flag-control-betafood region control" data-region="flag-control-betafood"><!-- Black rectangular Critical flag badge for BETAFOOD.: match the control's lettering and visible shape to the crop (comp-spec.mjs --crop flag-control-betafood); a control need not have button chrome --></div>
+  <div class="r-flag-betafood region text" data-region="flag-betafood"><!-- Large move Critical rule flag for BETAFOOD. --><p style="font-size:var(--r-flag-betafood-font);line-height:1.05;margin:0">flag-betafood</p></div>
+  <div class="r-caution-title region text" data-region="caution-title"><!-- Caution flag group heading. --><p style="font-size:var(--r-caution-title-font);line-height:1.05;margin:0">caution-title</p></div>
+  <div class="r-caution-count region text" data-region="caution-count"><!-- Count of flags in the Caution group. --><p style="font-size:var(--r-caution-count-font);line-height:1.05;margin:0">caution-count</p></div>
+  <div class="r-symbol-alphaeng region text" data-region="symbol-alphaeng"><!-- ALPHAENG stock symbol in the Caution row. --><p style="font-size:var(--r-symbol-alphaeng-font);line-height:1.05;margin:0">symbol-alphaeng</p></div>
+  <div class="r-company-alphaeng region text" data-region="company-alphaeng"><!-- Alpha Engineering Ltd company name below its symbol. --><p style="font-size:var(--r-company-alphaeng-font);line-height:1.05;margin:0">company-alphaeng</p></div>
+  <div class="r-close-alphaeng region text" data-region="close-alphaeng"><!-- ALPHAENG close price in rupees. --><p style="font-size:var(--r-close-alphaeng-font);line-height:1.05;margin:0">close-alphaeng</p></div>
+  <div class="r-change-alphaeng region text" data-region="change-alphaeng"><!-- ALPHAENG day change percentage. --><p style="font-size:var(--r-change-alphaeng-font);line-height:1.05;margin:0">change-alphaeng</p></div>
+  <div class="r-volume-alphaeng region text" data-region="volume-alphaeng"><!-- ALPHAENG volume ratio. --><p style="font-size:var(--r-volume-alphaeng-font);line-height:1.05;margin:0">volume-alphaeng</p></div>
+  <div class="r-range-alphaeng region text" data-region="range-alphaeng"><!-- ALPHAENG previous 20-day close range. --><p style="font-size:var(--r-range-alphaeng-font);line-height:1.05;margin:0">range-alphaeng</p></div>
+  <div class="r-flag-control-alphaeng-move region control" data-region="flag-control-alphaeng-move"><!-- Dashed Caution badge showing Notable move for ALPHAENG.: match the control's lettering and visible shape to the crop (comp-spec.mjs --crop flag-control-alphaeng-move); a control need not have button chrome --></div>
+  <div class="r-flag-alphaeng-move region text" data-region="flag-alphaeng-move"><!-- Notable move Caution rule flag for ALPHAENG. --><p style="font-size:var(--r-flag-alphaeng-move-font);line-height:1.05;margin:0">flag-alphaeng-move</p></div>
+  <div class="r-flag-control-alphaeng-volume region control" data-region="flag-control-alphaeng-volume"><!-- Dashed Caution badge showing Volume spike for ALPHAENG.: match the control's lettering and visible shape to the crop (comp-spec.mjs --crop flag-control-alphaeng-volume); a control need not have button chrome --></div>
+  <div class="r-flag-alphaeng-volume region text" data-region="flag-alphaeng-volume"><!-- Volume spike Caution rule flag for ALPHAENG. --><p style="font-size:var(--r-flag-alphaeng-volume-font);line-height:1.05;margin:0">flag-alphaeng-volume</p></div>
+  <div class="r-info-title region text" data-region="info-title"><!-- Info flag group heading. --><p style="font-size:var(--r-info-title-font);line-height:1.05;margin:0">info-title</p></div>
+  <div class="r-info-count region text" data-region="info-count"><!-- Count of flags in the Info group. --><p style="font-size:var(--r-info-count-font);line-height:1.05;margin:0">info-count</p></div>
+  <div class="r-symbol-cobalt region text" data-region="symbol-cobalt"><!-- COBALTMT stock symbol in the Info row. --><p style="font-size:var(--r-symbol-cobalt-font);line-height:1.05;margin:0">symbol-cobalt</p></div>
+  <div class="r-company-cobalt region text" data-region="company-cobalt"><!-- Cobalt Mobility Ltd company name below its symbol. --><p style="font-size:var(--r-company-cobalt-font);line-height:1.05;margin:0">company-cobalt</p></div>
+  <div class="r-close-cobalt region text" data-region="close-cobalt"><!-- COBALTMT close price in rupees. --><p style="font-size:var(--r-close-cobalt-font);line-height:1.05;margin:0">close-cobalt</p></div>
+  <div class="r-change-cobalt region text" data-region="change-cobalt"><!-- COBALTMT day change percentage. --><p style="font-size:var(--r-change-cobalt-font);line-height:1.05;margin:0">change-cobalt</p></div>
+  <div class="r-volume-cobalt region text" data-region="volume-cobalt"><!-- COBALTMT volume ratio. --><p style="font-size:var(--r-volume-cobalt-font);line-height:1.05;margin:0">volume-cobalt</p></div>
+  <div class="r-range-cobalt region text" data-region="range-cobalt"><!-- COBALTMT previous 20-day close range. --><p style="font-size:var(--r-range-cobalt-font);line-height:1.05;margin:0">range-cobalt</p></div>
+  <div class="r-flag-control-cobalt region control" data-region="flag-control-cobalt"><!-- Outlined Info badge showing a new 20-day high for COBALTMT.: match the control's lettering and visible shape to the crop (comp-spec.mjs --crop flag-control-cobalt); a control need not have button chrome --></div>
+  <div class="r-flag-cobalt region text" data-region="flag-cobalt"><!-- New 20-day high Info rule flag for COBALTMT. --><p style="font-size:var(--r-flag-cobalt-font);line-height:1.05;margin:0">flag-cobalt</p></div>
+  <div class="r-no-flags-title region text" data-region="no-flags-title"><!-- No flags stock group heading. --><p style="font-size:var(--r-no-flags-title-font);line-height:1.05;margin:0">no-flags-title</p></div>
+  <div class="r-no-flags-count region text" data-region="no-flags-count"><!-- Stock count for the No flags group. --><p style="font-size:var(--r-no-flags-count-font);line-height:1.05;margin:0">no-flags-count</p></div>
+  <div class="r-symbol-dune region text" data-region="symbol-dune"><!-- DUNERETL stock symbol in the No flags group. --><p style="font-size:var(--r-symbol-dune-font);line-height:1.05;margin:0">symbol-dune</p></div>
+  <div class="r-company-dune region text" data-region="company-dune"><!-- Dune Retail Ltd company name below its symbol. --><p style="font-size:var(--r-company-dune-font);line-height:1.05;margin:0">company-dune</p></div>
+  <div class="r-close-dune region text" data-region="close-dune"><!-- DUNERETL close price in rupees. --><p style="font-size:var(--r-close-dune-font);line-height:1.05;margin:0">close-dune</p></div>
+  <div class="r-change-dune region text" data-region="change-dune"><!-- DUNERETL day change percentage. --><p style="font-size:var(--r-change-dune-font);line-height:1.05;margin:0">change-dune</p></div>
+  <div class="r-volume-dune region text" data-region="volume-dune"><!-- DUNERETL volume ratio. --><p style="font-size:var(--r-volume-dune-font);line-height:1.05;margin:0">volume-dune</p></div>
+  <div class="r-range-dune region text" data-region="range-dune"><!-- DUNERETL previous 20-day close range. --><p style="font-size:var(--r-range-dune-font);line-height:1.05;margin:0">range-dune</p></div>
+  <div class="r-flag-dune region text" data-region="flag-dune"><!-- Em dash indicating DUNERETL has no flags. --><p style="line-height:1.05;margin:0">flag-dune</p></div>
+  <div class="r-symbol-orbit region text" data-region="symbol-orbit"><!-- ORBITTEL stock symbol in the No flags group. --><p style="font-size:var(--r-symbol-orbit-font);line-height:1.05;margin:0">symbol-orbit</p></div>
+  <div class="r-company-orbit region text" data-region="company-orbit"><!-- Orbit Telecom Ltd company name below its symbol. --><p style="font-size:var(--r-company-orbit-font);line-height:1.05;margin:0">company-orbit</p></div>
+  <div class="r-close-orbit region text" data-region="close-orbit"><!-- ORBITTEL close price in rupees. --><p style="font-size:var(--r-close-orbit-font);line-height:1.05;margin:0">close-orbit</p></div>
+  <div class="r-change-orbit region text" data-region="change-orbit"><!-- ORBITTEL day change percentage. --><p style="font-size:var(--r-change-orbit-font);line-height:1.05;margin:0">change-orbit</p></div>
+  <div class="r-volume-orbit region text" data-region="volume-orbit"><!-- ORBITTEL volume ratio. --><p style="font-size:var(--r-volume-orbit-font);line-height:1.05;margin:0">volume-orbit</p></div>
+  <div class="r-range-orbit region text" data-region="range-orbit"><!-- ORBITTEL previous 20-day close range. --><p style="font-size:var(--r-range-orbit-font);line-height:1.05;margin:0">range-orbit</p></div>
+  <div class="r-flag-orbit region text" data-region="flag-orbit"><!-- Em dash indicating ORBITTEL has no flags. --><p style="line-height:1.05;margin:0">flag-orbit</p></div>
+  <div class="r-summary-top-rule region chrome" data-region="summary-top-rule"><!-- Thin rule above the brief count strip. --></div>
+  <div class="r-summary-bottom-rule region chrome" data-region="summary-bottom-rule"><!-- Thin rule below the brief count strip. --></div>
+  <div class="r-critical-head-rule region chrome" data-region="critical-head-rule"><!-- Black divider below the Critical group heading. --></div>
+  <div class="r-column-bottom-rule region chrome" data-region="column-bottom-rule"><!-- Light divider below the shared column labels. --></div>
+  <div class="r-critical-row-rule-one region chrome" data-region="critical-row-rule-one"><!-- Light divider below the first Critical stock row. --></div>
+  <div class="r-critical-row-rule-two region chrome" data-region="critical-row-rule-two"><!-- Light divider below the second Critical stock row. --></div>
+  <div class="r-caution-head-rule region chrome" data-region="caution-head-rule"><!-- Black divider below the Caution group heading. --></div>
+  <div class="r-caution-row-rule region chrome" data-region="caution-row-rule"><!-- Light divider below the Caution stock row. --></div>
+  <div class="r-info-head-rule region chrome" data-region="info-head-rule"><!-- Black divider below the Info group heading. --></div>
+  <div class="r-info-row-rule region chrome" data-region="info-row-rule"><!-- Light divider below the Info stock row. --></div>
+  <div class="r-no-flags-head-rule region chrome" data-region="no-flags-head-rule"><!-- Black divider below the No flags group heading. --></div>
+  <div class="r-no-flags-row-rule-one region chrome" data-region="no-flags-row-rule-one"><!-- Light divider below the first unflagged stock row. --></div>
+  <div class="r-no-flags-row-rule-two region chrome" data-region="no-flags-row-rule-two"><!-- Light divider below the second unflagged stock row. --></div>
+  <div class="r-critical-group region chrome" data-region="critical-group"><!-- Critical heading, shared column labels, and its two measured stock rows. --></div>
+  <div class="r-caution-group region chrome" data-region="caution-group"><!-- Caution heading and its measured stock row with rule badges. --></div>
+  <div class="r-info-group region chrome" data-region="info-group"><!-- Info heading and its measured stock row with rule badge. --></div>
+  <div class="r-no-flags-group region chrome" data-region="no-flags-group"><!-- No flags heading and the two visible unflagged stock rows. --></div>
+  <div class="r-main-ground region chrome" data-region="main-ground"><!-- White main-page ground behind the date-first stock brief. --></div>
+</main>
+</body>
+</html>
